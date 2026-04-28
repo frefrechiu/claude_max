@@ -1,0 +1,139 @@
+Windows Registry Editor Version 5.00
+
+; =====================================================================
+; "Claude Code" submenu — adds 6 variants under one context-menu entry.
+; Targets: right-click on a folder, in folder background, on a drive.
+; HKCU = per-user, no admin needed.
+; =====================================================================
+
+; ---------------------------------------------------------------------
+; 1. Right-click ON A FOLDER  (uses %1)
+; ---------------------------------------------------------------------
+[HKEY_CURRENT_USER\Software\Classes\Directory\shell\ClaudeCode]
+"MUIVerb"="Claude Code"
+"Icon"="cmd.exe"
+"SubCommands"=""
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\shell\ClaudeCode\shell\01_Max]
+"MUIVerb"="Open (effort max + skip perms)"
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\shell\ClaudeCode\shell\01_Max\command]
+@="cmd.exe /k cd /d \"%1\" && claude --dangerously-skip-permissions \"/effort max\""
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\shell\ClaudeCode\shell\02_Fast]
+"MUIVerb"="Open (fast + skip perms)"
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\shell\ClaudeCode\shell\02_Fast\command]
+@="cmd.exe /k cd /d \"%1\" && claude --dangerously-skip-permissions \"/fast\""
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\shell\ClaudeCode\shell\03_SkipPerms]
+"MUIVerb"="Open (skip perms only)"
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\shell\ClaudeCode\shell\03_SkipPerms\command]
+@="cmd.exe /k cd /d \"%1\" && claude --dangerously-skip-permissions"
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\shell\ClaudeCode\shell\04_Default]
+"MUIVerb"="Open (default)"
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\shell\ClaudeCode\shell\04_Default\command]
+@="cmd.exe /k cd /d \"%1\" && claude"
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\shell\ClaudeCode\shell\05_Continue]
+"MUIVerb"="Continue last session"
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\shell\ClaudeCode\shell\05_Continue\command]
+@="cmd.exe /k cd /d \"%1\" && claude -c --dangerously-skip-permissions"
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\shell\ClaudeCode\shell\06_Resume]
+"MUIVerb"="Resume (pick session)"
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\shell\ClaudeCode\shell\06_Resume\command]
+@="cmd.exe /k cd /d \"%1\" && claude -r --dangerously-skip-permissions"
+
+; ---------------------------------------------------------------------
+; 2. Right-click in FOLDER BACKGROUND  (uses %V)
+; ---------------------------------------------------------------------
+[HKEY_CURRENT_USER\Software\Classes\Directory\Background\shell\ClaudeCode]
+"MUIVerb"="Claude Code"
+"Icon"="cmd.exe"
+"SubCommands"=""
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\Background\shell\ClaudeCode\shell\01_Max]
+"MUIVerb"="Open (effort max + skip perms)"
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\Background\shell\ClaudeCode\shell\01_Max\command]
+@="cmd.exe /k cd /d \"%V\" && claude --dangerously-skip-permissions \"/effort max\""
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\Background\shell\ClaudeCode\shell\02_Fast]
+"MUIVerb"="Open (fast + skip perms)"
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\Background\shell\ClaudeCode\shell\02_Fast\command]
+@="cmd.exe /k cd /d \"%V\" && claude --dangerously-skip-permissions \"/fast\""
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\Background\shell\ClaudeCode\shell\03_SkipPerms]
+"MUIVerb"="Open (skip perms only)"
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\Background\shell\ClaudeCode\shell\03_SkipPerms\command]
+@="cmd.exe /k cd /d \"%V\" && claude --dangerously-skip-permissions"
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\Background\shell\ClaudeCode\shell\04_Default]
+"MUIVerb"="Open (default)"
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\Background\shell\ClaudeCode\shell\04_Default\command]
+@="cmd.exe /k cd /d \"%V\" && claude"
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\Background\shell\ClaudeCode\shell\05_Continue]
+"MUIVerb"="Continue last session"
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\Background\shell\ClaudeCode\shell\05_Continue\command]
+@="cmd.exe /k cd /d \"%V\" && claude -c --dangerously-skip-permissions"
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\Background\shell\ClaudeCode\shell\06_Resume]
+"MUIVerb"="Resume (pick session)"
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\Background\shell\ClaudeCode\shell\06_Resume\command]
+@="cmd.exe /k cd /d \"%V\" && claude -r --dangerously-skip-permissions"
+
+; ---------------------------------------------------------------------
+; 3. Right-click on a DRIVE root, e.g. C:\  (uses %1)
+; ---------------------------------------------------------------------
+[HKEY_CURRENT_USER\Software\Classes\Drive\shell\ClaudeCode]
+"MUIVerb"="Claude Code"
+"Icon"="cmd.exe"
+"SubCommands"=""
+
+[HKEY_CURRENT_USER\Software\Classes\Drive\shell\ClaudeCode\shell\01_Max]
+"MUIVerb"="Open (effort max + skip perms)"
+
+[HKEY_CURRENT_USER\Software\Classes\Drive\shell\ClaudeCode\shell\01_Max\command]
+@="cmd.exe /k cd /d \"%1\" && claude --dangerously-skip-permissions \"/effort max\""
+
+[HKEY_CURRENT_USER\Software\Classes\Drive\shell\ClaudeCode\shell\02_Fast]
+"MUIVerb"="Open (fast + skip perms)"
+
+[HKEY_CURRENT_USER\Software\Classes\Drive\shell\ClaudeCode\shell\02_Fast\command]
+@="cmd.exe /k cd /d \"%1\" && claude --dangerously-skip-permissions \"/fast\""
+
+[HKEY_CURRENT_USER\Software\Classes\Drive\shell\ClaudeCode\shell\03_SkipPerms]
+"MUIVerb"="Open (skip perms only)"
+
+[HKEY_CURRENT_USER\Software\Classes\Drive\shell\ClaudeCode\shell\03_SkipPerms\command]
+@="cmd.exe /k cd /d \"%1\" && claude --dangerously-skip-permissions"
+
+[HKEY_CURRENT_USER\Software\Classes\Drive\shell\ClaudeCode\shell\04_Default]
+"MUIVerb"="Open (default)"
+
+[HKEY_CURRENT_USER\Software\Classes\Drive\shell\ClaudeCode\shell\04_Default\command]
+@="cmd.exe /k cd /d \"%1\" && claude"
+
+[HKEY_CURRENT_USER\Software\Classes\Drive\shell\ClaudeCode\shell\05_Continue]
+"MUIVerb"="Continue last session"
+
+[HKEY_CURRENT_USER\Software\Classes\Drive\shell\ClaudeCode\shell\05_Continue\command]
+@="cmd.exe /k cd /d \"%1\" && claude -c --dangerously-skip-permissions"
+
+[HKEY_CURRENT_USER\Software\Classes\Drive\shell\ClaudeCode\shell\06_Resume]
+"MUIVerb"="Resume (pick session)"
+
+[HKEY_CURRENT_USER\Software\Classes\Drive\shell\ClaudeCode\shell\06_Resume\command]
+@="cmd.exe /k cd /d \"%1\" && claude -r --dangerously-skip-permissions"
